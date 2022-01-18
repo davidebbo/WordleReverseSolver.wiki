@@ -1,4 +1,3 @@
-Solving Wordle from 'spoiler-free' tweets
 A few days ago, Ian Mercer wrote a tweet that really got my attention:
 
 Meta Wordle : create an algorithm that uses all the colored squares posted to social media to solve it on the first try.
