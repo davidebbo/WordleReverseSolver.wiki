@@ -45,7 +45,7 @@ I think that generally, the fewer gray squares there are in the score line, the 
 
 ## Language choice
 
-I wrote this in C#, mostly because it's the language that I know best. Despite being a Googler now and working more with golang, as a manager I don't get to write much code, and I had a lifetime at Microsoft before that. And generally, I just like C# way better, and the IDE is just amazing. Maybe I'm still a Microsoft fanboy, at least when it comes to development environment!
+I wrote this in C#, mostly because it's the language that I know best. Despite being a Googler now and working more with golang, as a manager I don't get to write much code, and I had a lifetime at Microsoft before that. And generally, I just like C# way better, and the IDE is just amazing. So while I'm *mostly* a Google fanboy, when it comes to development environments I think I'm still a Microsoft fanboy!
 
 I hadn't coded in C# / .NET for a while, and it was my first time using top level statements, which are cool. And I was happy to find that you can do a top level `await`! Used to be much harder with a Main().
 
