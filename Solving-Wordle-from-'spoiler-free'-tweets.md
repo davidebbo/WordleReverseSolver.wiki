@@ -27,11 +27,11 @@ The basic algorithm I used to solve it is:
   - Start with a clean copy of the score set for this potential solution
   - For this one candidate work, go through all the other words and treat them as a **guess**. Calculate the score for this {guess, solution} pair.
     - if the score is part of the score set, remove it from the score set.
-  - After you've looked at all the guess word, look at what's left in the score set:
+  - After you've looked at all the guess words, look at what's left in the score set:
     - If it's empty, we have found a possible solution!
     - If it's not empty, then it cannot be a solution because there are no guess words that would have led to this score
 
-So yeah, it's totally n^2 on the dictionary size, so about 168M score calculations. I'm sure that someone smarter than me can find a solution with lower complexity, but again, since it ran fast enough, I just called it done :)
+So yeah, it's totally n^2 on the dictionary size, so about 168M score calculations. I suspect that someone smarter than me can find a solution with lower complexity, but again, since it ran fast enough, I just called it done :)
 
 ## How does the size of the 'score set' and the specific score lines affect things
 
@@ -61,11 +61,11 @@ First of all, there are multiple color sets that are used. e.g. sometimes the 'n
 
 Also, I had to figure out how to parse those characters. They're actually emojis, which use high unicode characters that are made up of two underlying 16 bit characters, known as a surrogate pair. I'm not going to claim to fully understand this, but I learned just enough to parse the damn things.
 
-An even bigger challenge is that some players post results with the incorrect problem number! e.g. it'll say Wordle 211 4/6 when it's really from problem 210. And that completely screws things up! At least, I was able to run my code is a special way to detect those bad tweets, which helped me understand the problem. They don't do it on purpose, but it may be due to incorrect clocks, or something. I didn't really solve this, but if I had to, I would try to reduce the tweet time to a certain window, with the the idea that most tweets for a given problem should happen during that day's problem.
+An even bigger challenge is that some players post results with the incorrect problem number! e.g. it'll say Wordle 211 4/6 when it's really from problem 210. And that completely screws things up! At least, I was able to run my code is a special way to detect those bad tweets (with advance knowledge of the actual solution), which helped me understand the problem. They don't do it on purpose, but it may be due to incorrect clocks, or something. I didn't really solve this, but if I had to, I would try to reduce the tweet time to a certain window, with the the idea that most tweets for a given problem should happen during that day's problem.
 
 ## What's the point of this?
 
-Hopefully, it is clear is that the point of this was not find a way to cheat and get the answer to the day's puzzle. That would be in incredibly inefficient, way of cheating, especially given that you can get all the solutions for the next 5 years by just doing a View Source on the Wordle page!
+Hopefully, it is clear is that the point of this was never find a way to cheat and get the answer to the day's puzzle. That would be an incredibly inefficient way of cheating, especially given that you can get all the solutions for the next 5 years by just [doing a View Source on the Wordle page](https://twitter.com/davidebbo/status/1483159126733557763)!
 
 Instead, I was just curious whether it would actually work. I knew I could write the algorithm, but I wasn't sure whether it would get things down to one solution, and for the most part it seems that it does if you use enough lines.
 
