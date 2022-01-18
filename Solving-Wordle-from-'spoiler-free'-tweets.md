@@ -12,7 +12,7 @@ Wordle 208 3/6
 🟩🟩🟩🟩🟩
 ```
 
-And the challenge is: given enough of these (for a given day), can you get enough information to find the daily word? I found this to be a fascinating challenge, so I decided to make a go at it during the weekend.
+And the challenge is: given enough of these (for a given problem number), can you get enough information to find the daily word? I found this to be a fascinating challenge, so I decided to make a go at it during the weekend.
 
 ## The basic algorithm
 
@@ -23,7 +23,7 @@ One initial key observation is that there is a rather small set of possible resu
 The basic algorithm I used to solve it is:
 - Read in the same word list that Wordle uses, which has 12,972 words.
 - Use Twitter search and get a bunch of tweets for that puzzle. It keeps getting tweets until I has gathered 100 distinct result lines (kind of arbitrarily, it's not a magic number). Let's call this the 'score set'.
-- Go through each word in the dictionary, and look at it as a potential **solution** to the problem
+- Go through each word in the dictionary, and look at it as a **potential solution** to the problem
   - Start with a clean copy of the score set for this potential solution
   - For this one candidate work, go through all the other words and treat them as a **guess**. Calculate the score for this {guess, solution} pair.
     - if the score is part of the score set, remove it from the score set.
