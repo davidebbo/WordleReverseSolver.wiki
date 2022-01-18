@@ -18,20 +18,20 @@ And the challenge is: given enough of these (for a given problem number), can yo
 
 Frankly, I couldn't find a brilliant algorithm, so I ended up doing something that is mostly brute force. And since it ran fast enough, I left it at that.
 
-One initial key observation is that there is a rather small set of possible result lines that people can end up with. Each square is either gray (letter not in the word), yellow (in the wrong place), or green (in the right place). So the total number of possible lines is just 3 to the power of 5, which is 243, and can be represented as an integer (or even just a byte).
+One initial key observation is that there is a rather small set of possible score lines that people can end up with. Each square is either gray (letter not in the word), yellow (in the wrong place), or green (in the right place). So the total number of possible score lines is just 3 to the power of 5, which is 243, and can be represented as an integer (or even just a byte).
 
 The basic algorithm I used to solve it is:
 - Read in the same word list that Wordle uses, which has 12,972 words.
-- Use Twitter search and get a bunch of tweets for that puzzle. It keeps getting tweets until I has gathered 100 distinct result lines (kind of arbitrarily, it's not a magic number). Let's call this the 'score set'.
+- Use Twitter search and get a bunch of tweets for that puzzle. It keeps getting tweets until it gathers 100 distinct result lines (kind of arbitrarily, it's not a magic number). Let's call this the **score set**.
 - Go through each word in the dictionary, and look at it as a **potential solution** to the problem
   - Start with a clean copy of the score set for this potential solution
-  - For this one candidate work, go through all the other words and treat them as a **guess**. Calculate the score for this {guess, solution} pair.
+  - For this one candidate word, go through all the other words and treat them as a **guess**. Calculate the score for this `{guess, solution}` pair.
     - if the score is part of the score set, remove it from the score set.
   - After you've looked at all the guess words, look at what's left in the score set:
-    - If it's empty, we have found a possible solution!
-    - If it's not empty, then it cannot be a solution because there are no guess words that would have led to this score
+    - If it's empty, we have found a solution. i.e. a word does doesn't violate any of the score lines.
+    - If it's not empty, then it cannot be a solution because there are no guess words that would have led to the leftover score lines.
 
-So yeah, it's totally n^2 on the dictionary size, so about 168M score calculations. I suspect that someone smarter than me can find a solution with lower complexity, but again, since it ran fast enough, I just called it done :)
+So yeah, it's totally O(n^2) on the dictionary size, so about 168M score calculations. I suspect that someone smarter than me can find a solution with lower complexity, but again, since it ran fast enough, I just called it done :)
 
 ## How does the size of the 'score set' and the specific score lines affect things
 
@@ -41,7 +41,7 @@ Also, it's worth noting that some score lines are more useful than others.
 
 e.g. for the score line 🟨⬜⬜⬜⬜, every word in the dictionary would be a 'possible solution', because for every candidate solution, there surely exists another word that shares a letter with it (in a different place). So this score line is effectively useless to solve the problem.
 
-I think that generally, the fewer gray squares there are in the score line, the more it helps reduce the possible solutions.
+I think that generally, the fewer gray squares there are in the score line, the more it helps reduce the possible solutions. But in any case, the algorithm doesn't differentiate, and uses all the ones it finds (the cost is the same).
 
 ## Language choice
 
