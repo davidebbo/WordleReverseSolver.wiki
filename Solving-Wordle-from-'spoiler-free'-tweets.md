@@ -65,7 +65,7 @@ An even bigger challenge is that some players post results with the incorrect pr
 
 ## What's the point of this?
 
-Hopefully, it is clear is that the point of this was never find a way to cheat and get the answer to the day's puzzle. That would be an incredibly inefficient way of cheating, especially given that you can get all the solutions for the next 5 years by just [doing a View Source on the Wordle page](https://twitter.com/davidebbo/status/1483159126733557763)!
+Hopefully, it is clear is that the point of this was never to find a way to cheat and get the answer to the day's puzzle. That would be an incredibly inefficient way of cheating, especially given that you can get all the solutions for the next 5 years by just [doing a View Source on the Wordle page](https://twitter.com/davidebbo/status/1483159126733557763)!
 
 Instead, I was just curious whether it would actually work. I knew I could write the algorithm, but I wasn't sure whether it would get things down to one solution, and for the most part it seems that it does if you use enough lines.
 
